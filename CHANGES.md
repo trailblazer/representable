@@ -1,4 +1,4 @@
-# Unreleased
+# 3.4.0
 
 * Use the standard json library instead of multi_json.
 * `to_json` no longer calls `as_json`; with ActiveSupport, format `Time` values in the representer.
