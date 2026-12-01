@@ -1,21 +1,18 @@
-gem "multi_json", '>= 1.14.1'
-require "multi_json"
+require "json"
 
 require "representable"
 
 module Representable
   # Brings #to_json and #from_json to your object.
   module JSON
-    if Gem.loaded_specs["multi_json"].version < Gem::Version.new("1.21.0")
-      module MultiJSON
-        def self.generate(*args)
-          MultiJson.dump(*args)
-        end
+    def self.generate(object)
+      ::JSON.dump(object)
+    end
 
-        def self.parse(*args)
-          MultiJson.load(*args)
-        end
-      end
+    def self.parse(data)
+      return if data.nil? || data.strip.empty?
+
+      ::JSON.parse(data)
     end
 
     autoload :Collection, "representable/json/collection"
@@ -45,13 +42,13 @@ module Representable
 
     # Parses the body as JSON and delegates to #from_hash.
     def from_json(data, *args)
-      data = MultiJSON.parse(data)
+      data = Representable::JSON.parse(data)
       from_hash(data, *args)
     end
 
     # Returns a JSON string representing this object.
     def to_json(*args)
-      MultiJSON.generate to_hash(*args)
+      Representable::JSON.generate to_hash(*args)
     end
 
     alias_method :render, :to_json

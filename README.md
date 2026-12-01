@@ -149,13 +149,7 @@ gem 'representable'
 ### Dependencies
 
 Representable does a great job with JSON, it also features support for XML, YAML and pure ruby
-hashes. But Representable did not bundle dependencies for JSON and XML.
-
-If you want to use JSON, add the following to your Gemfile:
-
-```ruby
-gem 'multi_json'
-```
+hashes.
 
 If you want to use XML, add the following to your Gemfile:
 
