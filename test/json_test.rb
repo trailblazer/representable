@@ -377,3 +377,25 @@ module JsonTest
     end
   end
 end
+
+class JsonEngineTest < Minitest::Spec
+  Engine = Representable::JSON
+
+  it "parses blank input to nil" do
+    assert_nil Engine.parse(nil)
+    assert_nil Engine.parse("")
+    assert_nil Engine.parse("  \n")
+  end
+
+  it "reads binary strings as UTF-8" do
+    assert_equal({ "a" => "größe" }, Engine.parse('{"a":"größe"}'.b))
+  end
+
+  it "raises JSON::ParserError on invalid input" do
+    assert_raises(::JSON::ParserError) { Engine.parse("{bad") }
+  end
+
+  it "serializes NaN as JSON.dump does" do
+    assert_equal ::JSON.dump("n" => Float::NAN), Engine.generate("n" => Float::NAN)
+  end
+end

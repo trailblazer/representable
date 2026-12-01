@@ -1,3 +1,9 @@
+# Unreleased
+
+* Use the standard json library instead of multi_json.
+* `to_json` no longer calls `as_json`; with ActiveSupport, format `Time` values in the representer.
+* `from_json` takes a String, not an IO.
+
 # 3.3.1
 
 * Remove MultiJson deprecation.
